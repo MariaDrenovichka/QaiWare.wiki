@@ -41,9 +41,9 @@ And he can submit his saved credentials
 
 **Test Cases – Hotel’s filter**
 
-Scenario: The user should be able to find a hotel by destination 
+Scenario: The user should be able to find a hotel by destination/hotel's name
 Given The user is at phptravels.net website
-When he enters desired destination
+When he enters desired destination/hotel's name
 And valid checkin and checkout dates
 And submit the search criteria
 Then a list of hotels for the chosen destination is listed
@@ -52,15 +52,15 @@ Scenario: A proper message is displayed if there isn’t any match for the searc
 Given The user is at phptravels.net website
 When he enters desired destination/hotel’s name
 And valid check-in and checkout dates
-And there isn’t any match for the searched criteria
+And submit the search criteria
 Then a proper message explaining that there isn’t a match is displayed
 
-Scenario: The user should get an error message if he searches with invalid checkin and checkout dates
-Given The user is logged in
-And he is at the hotel’s page
+Scenario: The user should get an error message if he searches with invalid checkin or checkout dates
+Given The user is at phptravels.net website
 When he enters desired destination
 And invalid checkin or checkout dates via the input fields (letters or dates in the past)
-Then he should get a message that the entered dates are not correct.
+And submit the search criteria
+Then he should get a message that the entered date is correct.
 
 Scenario: The user shouldn’t be able to search if checkin or checkout date is not selected
 Given The user is at phptravels.net website
