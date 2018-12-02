@@ -41,9 +41,9 @@ And he can submit his saved credentials
 
 **Test Cases – Hotel’s filter**
 
-Scenario: The user should be able to find a hotel by destination/hotel's name
+Scenario: The user should be able to find a hotel by destination
 Given The user is at phptravels.net website
-When he enters desired destination/hotel's name
+When he enters desired destination
 And valid checkin and checkout dates
 And submit the search criteria
 Then a list of hotels for the chosen destination is listed
