@@ -3,11 +3,11 @@
 Credentials: email: user@phptravels.com, password: demouser
 Invalid credentials:  partial email, wrong password, wrong email, empty fields
 
-Scenario: The user can login successfully to his account
+Scenario: The user can log in successfully to his account
 Given: The user opens phptravels.net website
-And navigates to login page
+And navigates to the login page
 When he enters valid credentials: username and password 
-And clicks on Login button
+And clicks on the Login button
 Then he accesses his account 
 And he is redirected to My Account page
 
@@ -15,20 +15,20 @@ Scenario: The user can not access his account with invalid credentials
 Given The user opens phptravels.net website
 And navigates to login page via Login button
 When he enters invalid credential: password or email 
-And clicks on Login button
+And clicks on the Login button
 Then the error message “Invalid Email or Password” is displayed
 And he can’t access his account
 
-Scenario: The user is able to logout from his account
+Scenario: The user is able to log out from his account
 Given The user is logged in
 When he clicks on the logout button
 Then he is successfully logged out
-And he is redirected to login page
+And he is redirected to the login page
 
 Scenario: “Remember me” checkbox in login page is not selected by default
 Given The user opens the website: phptravels.net
-When he click on Login button
-Then he is redirected to Login page
+When he click on the Login button
+Then he is redirected to the Login page
 And “remember me” checkbox is not selected by default
 
 Scenario: The user can save his login credentials
@@ -42,31 +42,29 @@ And he can submit his saved credentials
 **Test Cases – Hotel’s filter**
 
 Scenario: The user should be able to find a hotel by destination 
-Given The user is logged in
-And he is at hotels’ page
-When he enter desired destination
+Given The user is at phptravels.net website
+When he enters desired destination
 And valid checkin and checkout dates
-Then a list of hotels for the chosen destination are listed
+And submit the search criteria
+Then a list of hotels for the chosen destination is listed
 
-Scenario: Proper message is displayed if there isn’t any match for the searched destination/hotel’s name
-Given The user is logged in 
-And he is at hotels’ page
-When he enter desired destination/hotel’s name
-And valid checkin and checkout dates
+Scenario: A proper message is displayed if there isn’t any match for the searched destination/hotel’s name
+Given The user is at phptravels.net website
+When he enters desired destination/hotel’s name
+And valid check-in and checkout dates
 And there isn’t any match for the searched criteria
 Then a proper message explaining that there isn’t a match is displayed
 
-Scenario: The user should get error message if he searches with invalid checkin and checkout dates
+Scenario: The user should get an error message if he searches with invalid checkin and checkout dates
 Given The user is logged in
 And he is at the hotel’s page
-When he enteres desired destination
-And invalid checkin or checkout dates via the input fields (letters or dates in the pass)
+When he enters desired destination
+And invalid checkin or checkout dates via the input fields (letters or dates in the past)
 Then he should get a message that the entered dates are not correct.
 
 Scenario: The user shouldn’t be able to search if checkin or checkout date is not selected
-Given the user is logged in
-And he is at the hotel’s page
-When he enter desired destination
+Given The user is at phptravels.net website
+When he enters the desired destination
 And valid checkin or checkout
 But missed the other
-Then a popup message appears with explanation that the missed checkin/checkout date should be selected.
+Then a popup message appears with an explanation that the missed checkin/checkout date should be selected.
