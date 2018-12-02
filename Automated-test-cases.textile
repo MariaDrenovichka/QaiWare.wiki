@@ -66,5 +66,6 @@ Scenario: The user shouldn’t be able to search if checkin or checkout date is 
 Given The user is at phptravels.net website
 When he enters the desired destination
 And valid checkin or checkout
+And submit the search criteria
 But missed the other
 Then a popup message appears with an explanation that the missed checkin/checkout date should be selected.
