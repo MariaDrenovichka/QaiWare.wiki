@@ -41,7 +41,7 @@ And he can submit his saved credentials
 
 **Test Cases – Hotel’s filter**
 
-Scenario The user should be able to find a hotel by destination 
+Scenario: The user should be able to find a hotel by destination 
 Given The user is logged in
 And he is at hotels’ page
 When he enter desired destination
@@ -56,14 +56,14 @@ And valid checkin and checkout dates
 And there isn’t any match for the searched criteria
 Then a proper message explaining that there isn’t a match is displayed
 
-Scenario The user should get error message if he searches with invalid checkin and checkout dates
+Scenario: The user should get error message if he searches with invalid checkin and checkout dates
 Given The user is logged in
 And he is at the hotel’s page
 When he enteres desired destination
 And invalid checkin or checkout dates via the input fields (letters or dates in the pass)
 Then he should get a message that the entered dates are not correct.
 
-Scenario The user shouldn’t be able to search if checkin or checkout date is not selected
+Scenario: The user shouldn’t be able to search if checkin or checkout date is not selected
 Given the user is logged in
 And he is at the hotel’s page
 When he enter desired destination
